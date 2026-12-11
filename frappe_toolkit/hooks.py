@@ -27,6 +27,12 @@ app_license = "mit"
 # include js, css files in header of desk.html
 # app_include_css = "/assets/frappe_toolkit/css/frappe_toolkit.css"
 # app_include_js = "/assets/frappe_toolkit/js/frappe_toolkit.js"
+app_include_css = [
+    "frappe_toolkit.bundle.css"
+]
+app_include_js = [
+    "frappe_toolkit.bundle.ts"
+]
 
 # include js, css files in header of web template
 # web_include_css = "/assets/frappe_toolkit/css/frappe_toolkit.css"
@@ -194,6 +200,9 @@ app_license = "mit"
 # override_whitelisted_methods = {
 # 	"frappe.desk.doctype.event.event.get_events": "frappe_toolkit.event.get_events"
 # }
+override_whitelisted_methods = {
+    "frappe.desk.query_report.run": "frappe_toolkit.query_report.run"
+}
 #
 # each overriding function accepts a `data` argument;
 # generated from the base implementation of the doctype dashboard,

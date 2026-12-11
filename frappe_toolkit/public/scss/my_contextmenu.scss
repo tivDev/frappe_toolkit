@@ -1,0 +1,147 @@
+:root {
+    --my-context-menu-bg: #ffffff;
+    --my-context-menu-border: #d0d7de;
+    --my-context-menu-shadow: 0 4px 14px rgba(0, 0, 0, 0.14);
+
+    --my-context-menu-title-color: #24292f;
+    --my-context-menu-title-border: #eaeef2;
+
+    --my-context-menu-item-color: #24292f;
+    --my-context-menu-item-hover-bg: #f3f4f6;
+    --my-context-menu-item-disabled-color: #9ca3af;
+    --my-context-menu-shortcut-color: #6b7280;
+    --my-context-menu-danger-color: #dc2626;
+    --my-context-menu-danger-hover-bg: #fef2f2;
+    --my-context-menu-sep-color: #e5e7eb;
+
+    --my-context-menu-radius: 8px;
+    --my-context-menu-width: 240px;
+    --my-context-menu-padding: 6px 14px;
+    --my-context-menu-transition: 0.15s;
+}
+
+[data-theme="dark"] {
+    --my-context-menu-bg: #1c2128;
+    --my-context-menu-border: #30363d;
+    --my-context-menu-shadow: 0 4px 16px rgba(0, 0, 0, 0.45);
+
+    --my-context-menu-title-color: #f0f6fc;
+    --my-context-menu-title-border: #30363d;
+
+    --my-context-menu-item-color: #c9d1d9;
+    --my-context-menu-item-hover-bg: #262c36;
+    --my-context-menu-item-disabled-color: #6e7681;
+    --my-context-menu-shortcut-color: #8b949e;
+    --my-context-menu-danger-color: #f85149;
+    --my-context-menu-danger-hover-bg: rgba(248, 81, 73, 0.12);
+    --my-context-menu-sep-color: #30363d;
+}
+
+.my-context-menu {
+    position: fixed;
+    display: none;
+    overflow: hidden;
+    z-index: 9999;
+    outline: none;
+
+    min-width: var(--my-context-menu-width);
+    max-width: 320px;
+    padding: 4px 0;
+
+    background: var(--my-context-menu-bg);
+    border: 1px solid var(--my-context-menu-border);
+    border-radius: var(--my-context-menu-radius);
+    box-shadow: var(--my-context-menu-shadow);
+    color: var(--my-context-menu-item-color);
+    font-size: 13px;
+    user-select: none;
+
+    &__title {
+        padding: 6px 14px;
+        font-size: 11px;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.03em;
+        color: var(--my-context-menu-title-color);
+        border-bottom: 1px solid var(--my-context-menu-title-border);
+        margin-bottom: 4px;
+    }
+
+    &__separator {
+        height: 1px;
+        margin: 4px 0;
+        background: var(--my-context-menu-sep-color);
+    }
+
+    &__item {
+        padding: var(--my-context-menu-padding);
+        cursor: pointer;
+        transition: background-color var(--my-context-menu-transition), color var(--my-context-menu-transition);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        white-space: nowrap;
+        color: var(--my-context-menu-item-color);
+
+        &:hover:not(.is-disabled),
+        &.is-submenu-open {
+            background: var(--fg-hover-color, var(--my-context-menu-item-hover-bg));
+            color: var(--text-color, var(--my-context-menu-item-color));
+        }
+
+        &.is-disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            color: var(--my-context-menu-item-disabled-color);
+        }
+
+        &.is-danger:not(.is-disabled) {
+            color: var(--my-context-menu-danger-color);
+
+            &:hover,
+            &.is-submenu-open {
+                background: var(--my-context-menu-danger-hover-bg);
+                color: var(--my-context-menu-danger-color);
+            }
+        }
+    }
+
+    &__item-content {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        min-width: 0;
+        overflow: hidden;
+    }
+
+    &__icon {
+        width: 14px;
+        text-align: center;
+        font-size: 12px;
+        flex-shrink: 0;
+    }
+
+    &__label {
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    &__shortcut {
+        font-size: 11px;
+        color: var(--my-context-menu-shortcut-color);
+        flex-shrink: 0;
+    }
+
+    &__arrow {
+        font-size: 10px;
+        color: var(--my-context-menu-shortcut-color);
+        margin-left: auto;
+        padding-left: 8px;
+        flex-shrink: 0;
+    }
+
+    &--sub {
+        z-index: 10001;
+    }
+}
